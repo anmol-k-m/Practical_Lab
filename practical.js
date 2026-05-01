@@ -7,7 +7,7 @@ const server = http.createServer((req,res)=>{
 
     if(req.method === 'GET' && req.url === "/updateUser"){
         const timestamp = new Date().toISOString();
-        fs.appendFile('visitors.log',`Visitor at {timestamp} \n`,(err)=>{
+        fs.appendFile('visitors.log',`Visitor at ${timestamp}\n`,(err)=>{
             if(err){
                 res.writeHead(500, {'Content-Type':'text/plain'});
                 res.end('Error updating user log');
@@ -69,5 +69,5 @@ const server = http.createServer((req,res)=>{
     }
 })
 server.listen(PORT,()=>{
-    console.log(`Server running on {PORT}`);
+    console.log(`Server running on ${PORT}`);
 })
